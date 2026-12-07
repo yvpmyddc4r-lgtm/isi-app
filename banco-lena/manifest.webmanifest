@@ -1,0 +1,23 @@
+{
+ "id": "/isi-app/banco-lena/",
+ "name": "Banco del Sarto – Lena",
+ "short_name": "Banco Lena",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f1a14",
+ "theme_color": "#0f1a14",
+ "icons": [
+  {
+   "src": "../banco-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../banco-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
