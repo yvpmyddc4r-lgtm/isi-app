@@ -18,6 +18,18 @@
    "src": "../banco-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "../banco-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../banco-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
