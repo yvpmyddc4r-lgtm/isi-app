@@ -37,6 +37,8 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:calc(var(--s)*14p
 #barra{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0 calc(14px + env(safe-area-inset-bottom));color:#d9c79c;font-family:Georgia,serif}
 #barra button{width:46px;height:46px;border-radius:50%;border:1px solid #a8853e;background:rgba(251,246,234,.08);color:#e9cd86;font-size:22px;cursor:pointer}
 #barra button:disabled{opacity:.3;cursor:default}
+body.dito #barra button{display:none}   /* Salvo 16/12 21:12: sul telefono solo il dito, niente frecce */
+body.dito #barra{padding-top:6px}
 #pag{min-width:70px;text-align:center;font-size:15px;letter-spacing:1px}
 #aiuto{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:rgba(25,22,18,.82);color:#f3e6c4;border:1px solid #a8853e;border-radius:999px;padding:9px 18px;font-size:15px;white-space:nowrap;transition:opacity .6s;pointer-events:none;z-index:5}
 #aiuto i{display:inline-block;animation:dito 1.6s ease-in-out infinite}
@@ -127,6 +129,7 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:calc(var(--s)*14p
   var ind = document.getElementById('ind'), ava = document.getElementById('ava'), pag = document.getElementById('pag'), aiuto = document.getElementById('aiuto');
   var tocco = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   aiuto.innerHTML = (tocco ? '<i>👆</i> ' : '') + e(tocco ? T.dito : T.clic);
+  if (tocco) document.body.classList.add('dito');
   function scala(){ try { var r = pf.getBoundsRect(); document.documentElement.style.setProperty('--s', (r.pageWidth / 400).toFixed(4)); } catch (x) {} }
   function stato(){ var i = pf.getCurrentPageIndex(), n = pf.getPageCount(); ind.disabled = i <= 0; ava.disabled = i >= n - 1;
     pag.textContent = (i + 1) + ' / ' + n;
@@ -138,7 +141,7 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:calc(var(--s)*14p
   window.addEventListener('resize', function(){ misura(); setTimeout(function(){ scala(); stato(); }, 80); });
   ind.onclick = function(){ pf.flipPrev(); }; ava.onclick = function(){ pf.flipNext(); };
   document.addEventListener('keydown', function(k){ if (k.key === 'ArrowRight') pf.flipNext(); if (k.key === 'ArrowLeft') pf.flipPrev(); });
-  setTimeout(function(){ aiuto.style.opacity = 0; }, 9000);
+  if (!tocco) setTimeout(function(){ aiuto.style.opacity = 0; }, 9000);
   window.g409Libro = pf;
 })();
 </script>
