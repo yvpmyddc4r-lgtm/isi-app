@@ -61,13 +61,15 @@ a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:calc(var(--s)*14p
     var er = document.getElementById('errore'); er.style.display = 'block'; er.innerHTML = 'Il link del buono regalo non è completo.<br>Chiedete a chi ve l\'ha mandato di inviarlo di nuovo.'; return; }
   var en = DATI.l === 'en';
   var T = en ? {t:'Gift Card', per:'for', da:'with love from', cod:'Code', fino:'Valid until', vuoto:'A gift made to measure, just for you.',
-      come:'How to use it', p1:'Book your visit: at our atelier in Montelepre, or in Palermo by appointment.', p2:'Show this gift card or tell us the code', p3:'Choose the fabric: we take your measurements and make it just for you.',
+      cam:'One bespoke shirt', camS:'fabric of your choice, measurements included', soldi:'to spend as you wish', nas:'A bespoke gift', come:'How to use it', p1:'Book your visit: at our atelier in Montelepre, or in Palermo by appointment.', p2:'Show this gift card or tell us the code', p3:'Choose the fabric: we take your measurements and make it just for you.',
       nota:'Not exchangeable for cash.', wa:'Book on WhatsApp', waT:'Hello, I received the gift card ', waT2:'. I would like to book an appointment.',
       aspett:'We look forward to welcoming you', retro:'Bespoke tailoring · Montelepre (Sicily)<br>Palermo by appointment<br>isibespoke.com', dito:'Swipe to turn the page', clic:'Click or drag the corner to turn the page', pag:'page', tit:'Gift Card'}
     : {t:'Buono Regalo', per:'per', da:'con affetto da', cod:'Codice', fino:'Valido fino al', vuoto:'Un regalo pensato su misura per te.',
-      come:'Come si usa', p1:'Prenota la tua visita: in sartoria a Montelepre oppure, su appuntamento, a Palermo.', p2:'Mostra questo buono o dicci il codice', p3:'Scegli il tessuto: prendiamo le misure e lo facciamo solo per te.',
+      cam:'Una camicia su misura', camS:'tessuto a scelta, presa delle misure compresa', soldi:'da spendere come preferisci', nas:'Un regalo su misura', come:'Come si usa', p1:'Prenota la tua visita: in sartoria a Montelepre oppure, su appuntamento, a Palermo.', p2:'Mostra questo buono o dicci il codice', p3:'Scegli il tessuto: prendiamo le misure e lo facciamo solo per te.',
       nota:'Non convertibile in denaro.', wa:'Prenota su WhatsApp', waT:'Buongiorno, ho ricevuto il buono regalo ', waT2:'. Vorrei prenotare un appuntamento.',
       aspett:'Ti aspettiamo in sartoria', retro:'Sartoria su misura · Montelepre<br>Palermo su appuntamento<br>isibespoke.com', dito:'Scorri col dito per sfogliare', clic:'Clicca o trascina l\'angolo per sfogliare', pag:'pagina', tit:'Buono Regalo'};
+  /* link corto (QR più leggibile): per la camicia valore e sottotitolo li scrive la pagina */
+  if (!DATI.v) DATI.v = DATI.t === 'c' ? T.cam : T.nas; if (!DATI.s) DATI.s = DATI.t === 'c' ? T.camS : T.soldi;
   document.title = T.tit + ' · I Sarti Italiani'; document.documentElement.lang = en ? 'en' : 'it';
   var e = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var S = function(px){ return 'calc(var(--s)*' + px + 'px)'; };
